@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para você ❤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== CORES (mude aqui por cliente) ===== */
+  :root{
+    --bg1:#0e1a55;        /* azul escuro */
+    --bg2:#6b2a73;        /* rosa/roxo que mescla com o azul */
+    --destaque:#ff5fa2;   /* rosa */
+    --destaque2:#8fd0ff;  /* azul claro */
+    --azul:#4da3ff;
+    --texto:#fff;
+    --card:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',sans-serif;color:var(--texto);
+    background:linear-gradient(160deg,var(--bg1),var(--bg2));
+    background-attachment:fixed;min-height:100vh;overflow-x:hidden;
+  }
+  h1,h2,.script{font-family:'Dancing Script',cursive}
+  section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;position:relative;z-index:2}
+  h2{font-size:clamp(2rem,7vw,3.2rem);color:var(--destaque2);margin-bottom:28px}
+
+  /* ===== CORAÇÕES FLUTUANTES ===== */
+  #hearts{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .heart{position:absolute;bottom:-40px;color:var(--destaque);opacity:.6;animation:subir linear forwards}
+  @keyframes subir{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+
+  /* ===== TELA DE ABERTURA ===== */
+  #intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,var(--bg1),var(--bg2));transition:opacity .8s,visibility .8s;cursor:pointer;padding:20px;text-align:center}
+  #intro.sumir{opacity:0;visibility:hidden}
+  #intro .envelope{font-size:5rem;animation:pulsar 1.4s infinite}
+  #intro p{margin-top:16px;color:var(--destaque2);font-weight:300}
+  @keyframes pulsar{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+
+  /* ===== HERO ===== */
+  .hero h1{font-size:clamp(3rem,13vw,6rem);color:#fff;text-shadow:0 0 30px var(--destaque)}
+  .hero .sub{font-weight:300;opacity:.85;margin-top:10px;font-size:1.05rem}
+  .seta{margin-top:50px;font-size:2rem;animation:pular 1.6s infinite;color:var(--destaque2)}
+  @keyframes pular{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
+
+  /* ===== MOMENTOS (6 fotos quadradas) ===== */
+  .galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:640px;width:100%}
+  .galeria figure{border-radius:16px;overflow:hidden;aspect-ratio:1/1;background:linear-gradient(135deg,var(--azul),var(--destaque));
+    box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .3s;display:flex;align-items:center;justify-content:center;font-size:2rem}
+  .galeria figure:hover{transform:scale(1.05) rotate(-1deg)}
+  .galeria img{width:100%;height:100%;object-fit:cover;display:block}
+  .desde{margin-top:26px;font-weight:300;opacity:.9;font-size:1.05rem}
+  @media(max-width:520px){.galeria{grid-template-columns:repeat(2,1fr)}}
+
+  /* ===== CARTA ===== */
+  .carta{max-width:560px;background:var(--card);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;padding:32px 26px;text-align:left;line-height:1.8;font-weight:300;min-height:260px}
+  .carta .cursor{display:inline-block;width:2px;background:var(--destaque);animation:piscar 1s infinite;margin-left:2px}
+  @keyframes piscar{50%{opacity:0}}
+
+  /* ===== FINAL / LINK (substitui o QR code) ===== */
+  .final .big{font-size:clamp(2.4rem,9vw,4rem);color:#fff;margin-bottom:12px}
+  .final p{font-weight:300;opacity:.85;margin-bottom:30px;max-width:420px}
+  .btn{display:inline-block;padding:16px 34px;border-radius:50px;background:linear-gradient(135deg,var(--destaque),var(--azul));
+    color:#fff;text-decoration:none;font-weight:600;font-size:1.05rem;box-shadow:0 10px 30px rgba(255,77,121,.45);
+    transition:transform .2s,box-shadow .2s;animation:pulsar 2s infinite}
+  .btn:hover{transform:scale(1.07)}
+
+  /* ===== CHUVA DE FRASES ===== */
+  .frase-chuva{position:fixed;top:-60px;z-index:200;pointer-events:none;white-space:nowrap;
+    font-family:'Dancing Script',cursive;font-weight:700;color:#fff;
+    text-shadow:0 0 10px var(--destaque),0 0 22px var(--azul);animation:cair linear forwards}
+  @keyframes cair{to{transform:translateY(115vh)}}
+
+  /* ===== REVELAR AO ROLAR ===== */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}
+  .reveal.visivel{opacity:1;transform:none}
+
+  #musica-btn{position:fixed;top:14px;right:14px;z-index:50;width:44px;height:44px;border-radius:50%;border:none;
+    background:var(--card);backdrop-filter:blur(6px);color:#fff;font-size:1.2rem;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+
+<!-- Abertura (o toque também libera o áudio no celular) -->
+<div id="intro">
+  <div class="envelope">💌</div>
+  <p id="intro-texto">Toque para abrir</p>
+</div>
+
+<button id="musica-btn" aria-label="Música">🔊</button>
+<audio id="audio" loop></audio>
+<div id="hearts"></div>
+
+<!-- 1. Hero -->
+<section class="hero">
+  <h1 id="titulo" class="reveal"></h1>
+  <p class="sub reveal" id="subtitulo"></p>
+  <div class="seta">⌄</div>
+</section>
+
+<!-- 2. Momentos juntos (6 fotos) -->
+<section id="sec-galeria">
+  <h2 class="reveal" id="momentos-titulo"></h2>
+  <div class="galeria reveal" id="galeria"></div>
+  <p class="desde reveal" id="momentos-texto"></p>
+</section>
+
+<!-- 4. Carta -->
+<section>
+  <h2 class="reveal" id="carta-titulo"></h2>
+  <div class="carta reveal"><span id="carta-texto"></span><span class="cursor">&nbsp;</span></div>
+</section>
+
+<!-- 5. Final com link (no lugar do QR code) -->
+<section class="final">
+  <div class="big script reveal" id="final-titulo"></div>
+  <p class="reveal" id="final-texto"></p>
+  <a class="btn reveal" id="final-btn" href="#" target="_blank" rel="noopener"></a>
+</section>
+
+<script>
+/* =====================================================
+   CONFIGURAÇÃO — é só mexer aqui para cada cliente
+   ===================================================== */
+const CONFIG = {
+  nomeDela: "Aninha",
+  nomeDele: "Márcio",
+
+  tituloPagina: "Para você ❤",
+  textoAbertura: "Toque para abrir",
+  subtitulo: "Preparei uma surpresa pra você",
+
+  tituloMomentos: "Alguns momentos juntos",
+  textoMomentos: "e cada momento valeu a pena",
+  fotos: [   // 6 fotos quadradas, coloque os arquivos na pasta img/
+    "img/foto1.jpg", "img/foto2.jpg", "img/foto3.jpg",
+    "img/foto4.jpg", "img/foto5.jpg", "img/foto6.jpg"
+  ],
+
+  tituloCarta: "Uma cartinha pra você",
+  carta: "Fiz esse cantinho só para mostrar o quanto você é especial pra mim. " +
+         "Desde que a gente se aproximou, tudo ficou mais leve, mais bonito e bem mais divertido. " +
+         "Obrigado por cada risada, cada conversa e por ser exatamente quem você é. " +
+         "Sem pressa e do nosso jeito, eu gosto muito de você e tô feliz demais por cada momento nosso.",
+
+  finalTitulo: "Ainda tem mais…",
+  finalTexto: "Preparei uma última surpresa. Clique no botão abaixo.",
+  finalBotao: "Abrir surpresa 🎁",
+  frases: [                                   // frases que caem na tela ao clicar no botão
+    "é você o meu lugar🤍",
+    "quando tudo por um fio está🤍",
+    "Eu te amo❤️",
+    "Você é muito especial!"
+  ],
+  duracaoChuva: 12,                           // segundos de chuva depois do clique
+  linkFinal: "",                              // opcional: se preencher, abre esse link depois da chuva
+
+  musica: "",                                 // ex: "audio/musica.mp3" (deixe vazio para sem música)
+  coracoes: ["💙", "💗"]                      // emojis que flutuam (azul e rosa)
+};
+
+/* =====================================================
+   CÓDIGO (normalmente não precisa mexer)
+   ===================================================== */
+const $ = id => document.getElementById(id);
+
+// Textos
+document.title = CONFIG.tituloPagina;
+$("intro-texto").textContent = CONFIG.textoAbertura;
+$("titulo").textContent = `${CONFIG.nomeDele} ❤ ${CONFIG.nomeDela}`;
+$("subtitulo").textContent = CONFIG.subtitulo;
+$("momentos-titulo").textContent = CONFIG.tituloMomentos;
+$("momentos-texto").textContent = CONFIG.textoMomentos;
+$("carta-titulo").textContent = CONFIG.tituloCarta;
+$("final-titulo").textContent = CONFIG.finalTitulo;
+$("final-texto").textContent = CONFIG.finalTexto;
+$("final-btn").textContent = CONFIG.finalBotao;
+
+// Galeria: um quadradinho por foto (se a foto ainda não existir, mostra um coração no lugar)
+CONFIG.fotos.forEach((src, i) => {
+  const f = document.createElement("figure");
+  const img = document.createElement("img");
+  img.src = src; img.alt = "Foto " + (i + 1); img.loading = "lazy";
+  img.onerror = () => { img.remove(); f.textContent = CONFIG.coracoes[i % CONFIG.coracoes.length]; };
+  f.appendChild(img);
+  $("galeria").appendChild(f);
+});
+
+// Corações flutuantes
+function criarCoracao(){
+  const h = document.createElement("div");
+  h.className = "heart"; h.textContent = CONFIG.coracoes[Math.floor(Math.random()*CONFIG.coracoes.length)];
+  h.style.left = Math.random()*100 + "vw";
+  h.style.fontSize = (14 + Math.random()*22) + "px";
+  h.style.animationDuration = (6 + Math.random()*6) + "s";
+  $("hearts").appendChild(h);
+  setTimeout(() => h.remove(), 12000);
+}
+setInterval(criarCoracao, 450);
+
+// Chuva de frases ao clicar no botão final
+function chover(){
+  const inicio = Date.now();
+  const t = setInterval(() => {
+    if (Date.now() - inicio > CONFIG.duracaoChuva * 1000){ clearInterval(t); return; }
+    const el = document.createElement("div");
+    el.className = "frase-chuva";
+    el.textContent = CONFIG.frases[Math.floor(Math.random() * CONFIG.frases.length)];
+    el.style.fontSize = (20 + Math.random() * 14) + "px";
+    el.style.animationDuration = (5 + Math.random() * 4) + "s";
+    el.style.opacity = .75 + Math.random() * .25;
+    document.body.appendChild(el);
+    el.style.left = Math.random() * Math.max(0, window.innerWidth - el.offsetWidth) + "px";
+    setTimeout(() => el.remove(), 9500);
+  }, 280);
+}
+$("final-btn").addEventListener("click", e => {
+  e.preventDefault();
+  chover();
+  if (CONFIG.linkFinal) setTimeout(() => { location.href = CONFIG.linkFinal; }, (CONFIG.duracaoChuva + 3) * 1000);
+});
+
+// Revelar ao rolar
+const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add("visivel"); }), {threshold:.25});
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+// Carta com efeito de digitação (começa quando aparece na tela)
+let digitou = false;
+const alvo = $("carta-texto");
+new IntersectionObserver((es, o) => {
+  if (es[0].isIntersecting && !digitou){
+    digitou = true; let i = 0;
+    const t = setInterval(() => {
+      alvo.textContent = CONFIG.carta.slice(0, ++i);
+      if (i >= CONFIG.carta.length) clearInterval(t);
+    }, 40);
+  }
+}, {threshold:.5}).observe($("carta-texto").parentElement);
+
+// Abertura + música
+const audio = $("audio"), btn = $("musica-btn");
+if (CONFIG.musica) audio.src = CONFIG.musica;
+$("intro").addEventListener("click", () => {
+  $("intro").classList.add("sumir");
+  if (CONFIG.musica){
+    audio.play().then(() => { btn.style.display = "block"; }).catch(() => {});
+  }
+});
+btn.addEventListener("click", () => {
+  if (audio.paused){ audio.play(); btn.textContent = "🔊"; }
+  else { audio.pause(); btn.textContent = "🔇"; }
+});
+</script>
+</body>
+</html>
